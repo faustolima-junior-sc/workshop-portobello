@@ -3,167 +3,644 @@
   <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Workshop Portobello</title>
+        <title>Workshop Portobello - Análise de Resultados FIESC</title>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
       <style>
                 * {
                               margin: 0;
                               padding: 0;
                               box-sizing: border-box;
                 }
-
                 body {
-                              font-family: 'Arial', sans-serif;
-                              line-height: 1.6;
+                              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
                               color: #333;
+                              line-height: 1.6;
                 }
-
+                .container {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              padding: 40px 20px;
+                }
                 header {
-                              background-color: #8B4513;
-                              color: white;
-                              padding: 2rem;
-                              text-align: center;
+                              background: white;
+                              padding: 40px;
+                              border-radius: 15px;
+                              margin-bottom: 40px;
+                              box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                              border-left: 8px solid #667eea;
                 }
-
                 header h1 {
-                              font-size: 2.5rem;
-                              margin-bottom: 0.5rem;
+                              color: #667eea;
+                              margin-bottom: 10px;
+                              font-size: 2.5em;
                 }
-
-                header p {
-                              font-size: 1.1rem;
+                header .subtitle {
+                              color: #666;
+                              font-size: 1.1em;
+                              margin-bottom: 20px;
+                }
+                header .stats {
+                              display: flex;
+                              gap: 30px;
+                              flex-wrap: wrap;
+                              margin-top: 20px;
+                }
+                header .stat-box {
+                              display: flex;
+                              align-items: center;
+                              gap: 15px;
+                }
+                header .stat-number {
+                              font-size: 2em;
+                              font-weight: bold;
+                              color: #667eea;
+                }
+                header .stat-label {
+                              font-size: 0.9em;
+                              color: #666;
+                }
+                .section {
+                              background: white;
+                              border-radius: 15px;
+                              padding: 40px;
+                              margin-bottom: 30px;
+                              box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                }
+                .section h2 {
+                              color: #667eea;
+                              font-size: 2em;
+                              margin-bottom: 30px;
+                              display: flex;
+                              align-items: center;
+                              gap: 15px;
+                }
+                .section h2::before {
+                              content: '';
+                              display: inline-block;
+                              width: 8px;
+                              height: 40px;
+                              background: linear-gradient(to bottom, #667eea, #764ba2);
+                              border-radius: 4px;
+                }
+                .grid-2 {
+                              display: grid;
+                              grid-template-columns: 1fr 1fr;
+                              gap: 30px;
+                              margin-bottom: 30px;
+                }
+                .grid-3 {
+                              display: grid;
+                              grid-template-columns: repeat(3, 1fr);
+                              gap: 25px;
+                              margin-bottom: 30px;
+                }
+                .insight-card {
+                              background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                              padding: 25px;
+                              border-radius: 10px;
+                              border-left: 5px solid #667eea;
+                              transition: transform 0.3s ease;
+                }
+                .insight-card:hover {
+                              transform: translateX(5px);
+                }
+                .insight-card h3 {
+                              color: #667eea;
+                              margin-bottom: 10px;
+                              font-size: 1.3em;
+                }
+                .insight-card p {
+                              color: #555;
+                              font-size: 0.95em;
+                }
+                .metric-box {
+                              text-align: center;
+                              padding: 30px;
+                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                              color: white;
+                              border-radius: 10px;
+                              transition: transform 0.3s ease;
+                }
+                .metric-box:hover {
+                              transform: scale(1.05);
+                }
+                .metric-number {
+                              font-size: 2.5em;
+                              font-weight: bold;
+                              margin-bottom: 10px;
+                }
+                .metric-label {
+                              font-size: 0.95em;
                               opacity: 0.9;
                 }
-
-                nav {
-                              background-color: #A0522D;
-                              padding: 1rem;
-                              text-align: center;
-                }
-
-                nav a {
-                              color: white;
-                              text-decoration: none;
-                              margin: 0 1.5rem;
-                              font-weight: bold;
-                              transition: opacity 0.3s;
-                }
-
-                nav a:hover {
-                              opacity: 0.7;
-                }
-
-                main {
-                              max-width: 1200px;
-                              margin: 2rem auto;
-                              padding: 0 2rem;
-                }
-
-                .section {
-                              margin-bottom: 3rem;
-                              background-color: #f9f9f9;
-                              padding: 2rem;
+                .ranking-item {
+                              display: flex;
+                              align-items: center;
+                              padding: 15px;
+                              margin-bottom: 15px;
+                              background: #f9f9f9;
                               border-radius: 8px;
-                              box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                              border-left: 4px solid #667eea;
+                              transition: all 0.3s ease;
                 }
-
-                .section h2 {
-                              color: #8B4513;
-                              margin-bottom: 1rem;
-                              font-size: 2rem;
+                .ranking-item:hover {
+                              background: #f0f2f7;
+                              padding-left: 20px;
                 }
-
-                .section p {
-                              margin-bottom: 1rem;
-                              text-align: justify;
+                .ranking-position {
+                              display: inline-flex;
+                              align-items: center;
+                              justify-content: center;
+                              width: 45px;
+                              height: 45px;
+                              background: linear-gradient(135deg, #667eea, #764ba2);
+                              color: white;
+                              border-radius: 50%;
+                              font-weight: bold;
+                              font-size: 1.2em;
+                              margin-right: 20px;
+                              flex-shrink: 0;
                 }
-
-                .cta-button {
+                .ranking-content {
+                              flex: 1;
+                }
+                .ranking-title {
+                              font-weight: 600;
+                              color: #333;
+                              margin-bottom: 5px;
+                }
+                .ranking-value {
+                              color: #667eea;
+                              font-size: 1.3em;
+                              font-weight: bold;
+                }
+                .progress-bar-container {
+                              margin-bottom: 25px;
+                }
+                .progress-label {
+                              display: flex;
+                              justify-content: space-between;
+                              margin-bottom: 8px;
+                              font-weight: 600;
+                              color: #333;
+                }
+                .progress-bar {
+                              width: 100%;
+                              height: 30px;
+                              background: #e9ecef;
+                              border-radius: 15px;
+                              overflow: hidden;
+                              box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .progress-fill {
+                              height: 100%;
+                              background: linear-gradient(90deg, #667eea, #764ba2);
+                              border-radius: 15px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: flex-end;
+                              padding-right: 15px;
+                              color: white;
+                              font-weight: bold;
+                              font-size: 0.9em;
+                              transition: width 0.5s ease;
+                }
+                .word-cloud {
+                              display: flex;
+                              flex-wrap: wrap;
+                              gap: 12px;
+                              justify-content: center;
+                              padding: 30px;
+                              background: #f9f9f9;
+                              border-radius: 10px;
+                }
+                .word-item {
+                              background: linear-gradient(135deg, #667eea, #764ba2);
+                              color: white;
+                              padding: 10px 20px;
+                              border-radius: 25px;
+                              font-weight: 600;
                               display: inline-block;
-                              background-color: #8B4513;
+                              animation: fadeIn 0.5s ease;
+                }
+                .word-item.highlight {
+                              background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+                              font-size: 1.3em;
+                              padding: 15px 25px;
+                }
+                @keyframes fadeIn {
+                              from {
+                                                opacity: 0;
+                                                transform: scale(0.8);
+                              }
+                              to {
+                                                opacity: 1;
+                                                transform: scale(1);
+                              }
+                }
+                .action-card {
+                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
                               color: white;
-                              padding: 0.75rem 1.5rem;
-                              text-decoration: none;
-                              border-radius: 5px;
-                              margin-top: 1rem;
-                              transition: background-color 0.3s;
+                              padding: 30px;
+                              border-radius: 10px;
+                              margin-bottom: 20px;
+                              transition: transform 0.3s ease;
                 }
-
-                .cta-button:hover {
-                              background-color: #A0522D;
+                .action-card:hover {
+                              transform: translateY(-5px);
                 }
-
+                .action-number {
+                              display: inline-block;
+                              width: 50px;
+                              height: 50px;
+                              background: rgba(255,255,255,0.2);
+                              border-radius: 50%;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              font-weight: bold;
+                              font-size: 1.5em;
+                              margin-bottom: 15px;
+                }
+                .action-card h3 {
+                              font-size: 1.3em;
+                              margin-bottom: 10px;
+                }
+                .action-card p {
+                              margin-bottom: 15px;
+                              opacity: 0.95;
+                }
+                .action-list {
+                              list-style: none;
+                              margin-top: 15px;
+                }
+                .action-list li {
+                              padding: 8px 0;
+                              padding-left: 25px;
+                              position: relative;
+                }
+                .action-list li::before {
+                              content: '✓';
+                              position: absolute;
+                              left: 0;
+                              color: #ffd700;
+                              font-weight: bold;
+                }
                 footer {
-                              background-color: #8B4513;
-                              color: white;
+                              background: white;
+                              padding: 30px;
+                              border-radius: 15px;
                               text-align: center;
-                              padding: 2rem;
-                              margin-top: 3rem;
+                              color: #666;
+                              border-top: 3px solid #667eea;
                 }
-
-                footer p {
-                              margin-bottom: 0.5rem;
+                .emphasis-text {
+                              background: linear-gradient(120deg, #ffd700, #ffed4e);
+                              padding: 2px 6px;
+                              border-radius: 3px;
+                              font-weight: 600;
+                }
+                .critical {
+                              color: #ff6b6b;
+                              font-weight: bold;
+                }
+                .success {
+                              color: #51cf66;
+                              font-weight: bold;
+                }
+                @media (max-width: 1024px) {
+                              .grid-3 {
+                                                grid-template-columns: 1fr 1fr;
+                              }
+                              .grid-2 {
+                                                grid-template-columns: 1fr;
+                              }
+                              header h1 {
+                                                font-size: 2em;
+                              }
+                              .section h2 {
+                                                font-size: 1.5em;
+                              }
+                }
+                @media (max-width: 768px) {
+                              .grid-3, .grid-2 {
+                                                grid-template-columns: 1fr;
+                              }
+                              header .stats {
+                                                flex-direction: column;
+                                                gap: 15px;
+                              }
+                              .container {
+                                                padding: 20px 10px;
+                              }
+                              .section {
+                                                padding: 20px;
+                              }
                 }
             </style>
   </head>
   <body>
-        <header>
-                  <h1>🍫 Workshop Portobello</h1>
-                <p>Aprendendo na prática com a melhor marca de chocolate</p>
-        </header>
-      
-      <nav>
-                <a href="#sobre">Sobre</a>a>
-                <a href="#programa">Programa</a>a>
-                <a href="#instrutores">Instrutores</a>a>
-                <a href="#inscricao">Inscrição</a>a>
-      </nav>
-
-        <main>
-                  <section id="sobre" class="section">
-                                <h2>Sobre o Workshop</h2>
-                                <p>Bem-vindo ao Workshop Portobello! Uma experiência única onde você aprenderá os segredos da produção e criação de chocolate de qualidade premium. Nosso workshop combina teoria e prática, com aulas interativas conduzidas por especialistas da indústria de chocolataria.</p>
-                              <p>Descubra as técnicas tradicionais e modernas de processamento de cacau, temperagem de chocolate e criação de produtos inovadores que encantam o paladar.</p>
-                  </section>section>
-                
-                <section id="programa" class="section">
-                            <h2>Programa do Workshop</h2>
-                            <p><strong>Duração:</strong> 3 dias intensivos</p>
-                            <p><strong>Tópicos:</strong></p>
-                            <ul style="margin-left: 2rem; margin-bottom: 1rem;">
-                                            <li>História e origem do cacau</li>
-                                            <li>Seleção e armazenamento de matérias-primas</li>
-                                            <li>Técnicas de torra e moagem</li>
-                                            <li>Temperagem profissional de chocolate</li>
-                                            <li>Criação de sabores inovadores</li>
-                                            <li>Embalagem e apresentação de produtos</li>
-                            </ul>ul>
-                            <a href="#inscricao" class="cta-button">Saiba Mais →</a>a>
+        <div class="container">
+                  <header>
+                                <h1>🎯 Workshop Portobello - Análise de Escuta</h1>
+                              <p class="subtitle">Insights das Empresas Participantes & Oportunidades FIESC</p>p>
+                              <div class="stats">
+                                              <div class="stat-box">
+                                                                  <div class="stat-number">46</div>div>
+                                                                  <div class="stat-label">Participantes</div>div>
+                                              </div>div>
+                                              <div class="stat-box">
+                                                                  <div class="stat-number">85%</div>div>
+                                                                  <div class="stat-label">Taxa de Participação</div>div>
+                                              </div>div>
+                                              <div class="stat-box">
+                                                                  <div class="stat-number">10</div>div>
+                                                                  <div class="stat-label">Questões Aplicadas</div>div>
+                                              </div>div>
+                                              <div class="stat-box">
+                                                                  <div class="stat-number">24/03</div>div>
+                                                                  <div class="stat-label">Data</div>div>
+                                              </div>div>
+                              </div>div>
+                  </header>
+        
+                <section class="section">
+                            <h2>O Momento Atual das Empresas</h2>
+                            <div class="insight-card">
+                                            <h3>📊 Como as empresas descrevem seu momento?</h3>
+                                            <p>Analisamos 42 respostas (91% de participação) sobre como as empresas percebem o cenário atual:</p>
+                            </div>div>
+                            <div class="word-cloud" style="margin-top: 20px;">
+                                            <span class="word-item highlight">DESAFIADOR</span>span>
+                                            <span class="word-item">Desafio</span>span>
+                                            <span class="word-item">Transformação</span>span>
+                                            <span class="word-item">Adaptação</span>span>
+                                            <span class="word-item">Mudança</span>span>
+                                            <span class="word-item">Evolução</span>span>
+                                            <span class="word-item">Apreensão</span>span>
+                                            <span class="word-item">Estratégico</span>span>
+                                            <span class="word-item">Inovadora</span>span>
+                                            <span class="word-item">Crescimento</span>span>
+                            </div>div>
+                            <div style="margin-top: 30px; padding: 20px; background: #fffacd; border-left: 4px solid #ffd700; border-radius: 5px;">
+                                            <strong>💡 Insight Principal:</strong> O setor percebe o momento como <span class="emphasis-text">DESAFIADOR</span>span>, mas com abertura para transformação.
+                            </div>div>
                 </section>section>
-                
-                <section id="instrutores" class="section">
-                            <h2>Nossos Instrutores</h2>
-                            <p>Todos os nossos instrutores são profissionais experientes com mais de 10 anos de atuação na indústria de chocolate premium. Eles compartilham suas experiências práticas e conhecimentos exclusivos durante o workshop.</p>
+        
+                <section class="section">
+                            <h2>Os Maiores Desafios</h2>
+                            <div class="grid-2">
+                                            <div>
+                                                                  <h3 style="color: #667eea; margin-bottom: 20px;">Desafio Corporativo Mais Mencionado</h3>
+                                                                  <div class="metric-box" style="height: 150px; display: flex; flex-direction: column; justify-content: center;">
+                                                                                            <div class="metric-number">INOVAÇÃO</div>
+                                                                                            <div class="metric-label">5 menções diretas</div>
+                                                                  </div>
+                                            </div>
+                                              <div>
+                                                                    <h3 style="color: #667eea; margin-bottom: 20px;">Barreiras ao Avanço (Top 3)</h3>
+                                                                    <div class="ranking-item">
+                                                                                              <div class="ranking-position">1</div>
+                                                                                              <div class="ranking-content">
+                                                                                                                            <div class="ranking-title">Falta de mão de obra qualificada</div>
+                                                                                                                            <div class="ranking-value">13 menções</div>
+                                                                                                </div>
+                                                                    </div>
+                                                                    <div class="ranking-item">
+                                                                                              <div class="ranking-position">2</div>
+                                                                                              <div class="ranking-content">
+                                                                                                                            <div class="ranking-title">Dificuldade em reter talentos jovens</div>
+                                                                                                                            <div class="ranking-value">12 menções</div>
+                                                                                                </div>
+                                                                    </div>
+                                                                    <div class="ranking-item">
+                                                                                              <div class="ranking-position">3</div>
+                                                                                              <div class="ranking-content">
+                                                                                                                            <div class="ranking-title">Dificuldade em inovar processos</div>
+                                                                                                                            <div class="ranking-value">8 menções</div>
+                                                                                                </div>
+                                                                    </div>
+                                              </div>
+                            </div>
+                              <div style="margin-top: 30px; padding: 20px; background: #ffe0e0; border-left: 4px solid #ff6b6b; border-radius: 5px;">
+                                                <strong class="critical">🚨 Insight Crítico:</strong>strong> <strong>Capital Humano é o gargalo principal.</strong> A escassez de mão de obra qualificada (13) e dificuldade em reter talentos (12) somam 25 menções.
+                              </div>
                 </section>section>
-                
-                <section id="inscricao" class="section">
-                            <h2>Inscrição</h2>
-                            <p>Inscrições abertas! Vagas limitadas.</p>
-                            <p><strong>Investimento:</strong> R$ 1.500,00 por pessoa</p>
-                            <p><strong>Próximas turmas:</strong> Consulte as datas disponíveis</p>
-                            <button class="cta-button" onclick="alert('Formulário de inscrição em desenvolvimento!')">Inscrever-se Agora</button>button>
+        
+                <section class="section">
+                            <h2>Mapa de Pressões por Área</h2>
+                            <p style="margin-bottom: 30px; color: #666;">Distribuição de 10 pontos conforme pressão sentida (40 respostas - 87% de participação)</p>
+                            <div class="grid-3" style="margin-bottom: 30px;">
+                                            <div class="metric-box" style="font-size: 0.95em;">
+                                                                <div class="metric-number" style="font-size: 2.2em;">23</div>
+                                                                <div class="metric-label">Pessoas & Desenvolvimento</div>
+                                            </div>
+                                            <div class="metric-box" style="font-size: 0.95em;">
+                                                                <div class="metric-number" style="font-size: 2.2em;">17</div>
+                                                                <div class="metric-label">Manufatura & Operações</div>
+                                            </div>
+                                            <div class="metric-box" style="font-size: 0.95em;">
+                                                                <div class="metric-number" style="font-size: 2.2em;">12</div>
+                                                                <div class="metric-label">Inovação & Design</div>
+                                            </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                            <div class="progress-label">
+                                                                <span>Pessoas & Desenvolvimento</span>
+                                                                <span>23 pontos</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                                <div class="progress-fill" style="width: 100%;"></div>
+                                            </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                            <div class="progress-label">
+                                                                <span>Manufatura & Operações</span>
+                                                                <span>17 pontos</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                                <div class="progress-fill" style="width: 74%;"></div>
+                                            </div>
+                            </div>
+                            <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-left: 4px solid #667eea; border-radius: 5px;">
+                                            <strong>📈 Insight Estratégico:</strong> <strong>Pessoas & Desenvolvimento concentra mais de 46% da pressão total.</strong>
+                            </div>
                 </section>section>
-        </main>
-      
-      <footer>
-                <p>&copy; 2024-2025 Workshop Portobello. Todos os direitos reservados.</p>
-              <p>Entre em contato conosco através de workshop@portobello.com.br</p>
-      </footer>
+        
+                <section class="section">
+                            <h2>Satisfação com Parceiros Externos</h2>
+                            <div class="grid-2">
+                                            <div>
+                                                                <h3 style="color: #667eea; margin-bottom: 30px;">Nível de Atendimento por Parceiros</h3>
+                                                                <div class="metric-box">
+                                                                                        <div class="metric-number" style="font-size: 3em;">3.1</div>
+                                                                                        <div class="metric-label">em escala de 1 a 10</div>
+                                                                </div>
+                                            </div>
+                                            <div>
+                                                                <h3 style="color: #667eea; margin-bottom: 20px;">Oportunidade FIESC</h3>
+                                                                <div class="insight-card">
+                                                                                        <p><strong>O índice 3.1 é uma OPORTUNIDADE DE OURO.</strong></p>
+                                                                                        <p style="margin-top: 10px;">As empresas se sentem <span class="critical">pouco atendidas</span>span> por seus parceiros externos.</p>
+                                                                </div>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <section class="section">
+                            <h2>O Que as Empresas Buscam em Parceiros</h2>
+                            <div class="grid-2">
+                                            <div>
+                                                                <h3 style="color: #667eea; margin-bottom: 20px;">Primeira Prioridade para Resolver (39 respostas)</h3>
+                                                                <div class="ranking-item" style="margin-bottom: 20px;">
+                                                                                        <div class="ranking-position">🥇</div>
+                                                                                        <div class="ranking-content">
+                                                                                                                    <div class="ranking-title">Atualização Tecnológica</div>
+                                                                                                                    <div class="ranking-value">11 respostas</div>
+                                                                                          </div>
+                                                                </div>
+                                                                <div class="ranking-item" style="margin-bottom: 20px;">
+                                                                                        <div class="ranking-position">🥈</div>
+                                                                                        <div class="ranking-content">
+                                                                                                                    <div class="ranking-title">Investimentos Financeiros</div>
+                                                                                                                    <div class="ranking-value">9 respostas</div>
+                                                                                          </div>
+                                                                </div>
+                                            </div>
+                                            <div>
+                                                                <h3 style="color: #667eea; margin-bottom: 20px;">Ranking de Tipos de Parceria Desejada (40 respostas)</h3>
+                                                                <div class="ranking-item" style="margin-bottom: 15px;">
+                                                                                        <div class="ranking-position">1º</div>
+                                                                                        <div class="ranking-content">
+                                                                                                                    <div class="ranking-title">Formação e qualificação de pessoas</div>
+                                                                                          </div>
+                                                                </div>
+                                                                <div class="ranking-item" style="margin-bottom: 15px;">
+                                                                                        <div class="ranking-position">2º</div>
+                                                                                        <div class="ranking-content">
+                                                                                                                    <div class="ranking-title">Desenvolvimento de lideranças</div>
+                                                                                          </div>
+                                                                </div>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <section class="section">
+                            <h2>Escassez de Talentos Específicos</h2>
+                            <p style="margin-bottom: 30px; color: #666;">Quais perfis profissionais são mais difíceis de encontrar? (39 respostas - 85%)</p>
+                            <div class="grid-2">
+                                            <div class="ranking-item" style="background: #fff3cd; border-left: 5px solid #ffc107;">
+                                                                <div class="ranking-position" style="background: #ffc107; color: #333; font-size: 1.4em;">⭐</div>
+                                                                <div class="ranking-content">
+                                                                                        <div class="ranking-title">Profissionais com visão de inovação</div>
+                                                                                        <div class="ranking-value" style="color: #ff6b6b;">15 menções (CRÍTICO)</div>
+                                                                </div>
+                                            </div>
+                                            <div class="ranking-item" style="background: #fff3cd; border-left: 5px solid #ffc107;">
+                                                                <div class="ranking-position" style="background: #ffc107; color: #333;">2</div>
+                                                                <div class="ranking-content">
+                                                                                        <div class="ranking-title">Líderes de média gerência</div>
+                                                                                        <div class="ranking-value">9 menções</div>
+                                                                </div>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <section class="section">
+                            <h2>Percepção sobre o Sistema FIESC</h2>
+                            <div class="grid-2">
+                                            <div>
+                                                                <h3 style="color: #667eea; margin-bottom: 30px;">Quanto as empresas acreditam que o FIESC pode contribuir?</h3>
+                                                                <div class="metric-box">
+                                                                                        <div class="metric-number" style="font-size: 3em;">3.6</div>
+                                                                                        <div class="metric-label">em escala de 1 a 10</div>
+                                                                </div>
+                                            </div>
+                                            <div>
+                                                                <div class="insight-card">
+                                                                                        <h3>Análise da Percepção</h3>
+                                                                                        <p><strong>Índice 3.6 indica:</strong></p>
+                                                                                        <ul style="margin-left: 20px; margin-top: 10px;">
+                                                                                                                    <li>✓ Otimismo moderado sobre potencial do FIESC</li>
+                                                                                                                    <li>⚠️ Necessidade de maior clareza sobre soluções</li>
+                                                                                          </ul>ul>
+                                                                </div>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <section class="section">
+                            <h2>🎯 Plano de Ação FIESC - Como Capturar esta Oportunidade</h2>
+                            <div style="margin-top: 30px;">
+                                            <div class="action-card">
+                                                                <div class="action-number">1</div>
+                                                                <h3>Estruturar Trilhas de Desenvolvimento de Talentos</h3>
+                                                                <p><strong>Por que:</strong> "Profissionais com visão de inovação" é a escassez crítica (15 menções).</p>
+                                                                <ul class="action-list">
+                                                                                        <li>Programa de certificação em inovação e transformação digital</li>
+                                                                                        <li>Mentorias com líderes em inovação</li>
+                                                                                        <li>Acesso a pesquisa aplicada e case studies de sucesso</li>
+                                                                </ul>ul>
+                                            </div>
+                                            <div class="action-card">
+                                                                <div class="action-number">2</div>
+                                                                <h3>Criar Programa de Aceleração Tecnológica</h3>
+                                                                <p><strong>Por que:</strong> "Atualização tecnológica" é a prioridade #1 (11 menções).</p>
+                                                                <ul class="action-list">
+                                                                                        <li>Diagnóstico de maturidade digital customizado</li>
+                                                                                        <li>Roadmap de modernização tecnológica</li>
+                                                                                        <li>Consultoria em processos e automação</li>
+                                                                </ul>ul>
+                                            </div>
+                                            <div class="action-card">
+                                                                <div class="action-number">3</div>
+                                                                <h3>Desenvolvimento de Lideranças Preparadas para Mudança</h3>
+                                                                <p><strong>Por que:</strong> "Líderes de média gerência" é a 2ª maior escassez (9 menções).</p>
+                                                                <ul class="action-list">
+                                                                                        <li>Programa executivo de liderança transformacional</li>
+                                                                                        <li>Coaching em gestão de mudanças organizacionais</li>
+                                                                                        <li>Comunidade de prática com outros líderes</li>
+                                                                </ul>ul>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <h2 style="color: white;">📋 Síntese Executiva</h2>
+                            <div class="grid-2" style="margin-top: 30px;">
+                                            <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px;">
+                                                                <h3 style="color: #ffd700; margin-bottom: 15px;">O Diagnóstico</h3>
+                                                                <ul style="margin-left: 20px;">
+                                                                                        <li>46 empresas participaram da escuta (85% de taxa de participação)</li>
+                                                                                        <li>Capital Humano é o gargalo crítico (23 pontos de pressão)</li>
+                                                                                        <li>Inovação é o desafio corporativo mais mencionado</li>
+                                                                                        <li>Satisfação com parceiros externos é baixa (3.1/10)</li>
+                                                                </ul>ul>
+                                            </div>
+                                            <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; border-left: 4px solid #ffd700;">
+                                                                <h3 style="color: #ffd700; margin-bottom: 15px;">A Oportunidade FIESC</h3>
+                                                                <ul style="margin-left: 20px;">
+                                                                                        <li>Formação e qualificação de pessoas: 1ª prioridade de parceria</li>
+                                                                                        <li>Desenvolvimento de lideranças: 2ª prioridade</li>
+                                                                                        <li>Acesso a talentos universitários: demanda clara</li>
+                                                                                        <li>Potencial de posicionamento estratégico junto ao setor</li>
+                                                                </ul>ul>
+                                            </div>
+                            </div>
+                </section>section>
+        
+                <footer>
+                              <p><strong>Workshop Portobello - Análise de Escuta</strong></p>p>
+                            <p>Data: 24 de Março de 2024 | Participantes: 46 empresas | Taxa de Resposta: 85%</p>
+                </footer>
+        </div>
   </body>
-</html>html></p></p>
-      </footer></strong></strong></p></p></li></li></strong></strong></p></p>
-        </main>
-      </nav></p></h1>
-        </header>
+</html>html></p></strong>
+                </footer></p></li></li></strong></p></p></li></li></strong></h3></p></span></span></strong>
+                                              </div>
+                                            </div></strong></p></h2></h1>
+                  </header>
   </body>
       </style></title>
   </head>
